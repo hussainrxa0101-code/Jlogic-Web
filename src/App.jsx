@@ -81,8 +81,46 @@ function Nav({ theme, toggle }) {
     </header>
   );
 }
+function Contact() {
+  const [form, setForm] = useState({ name: "", email: "", company: "", phone: "", area: "", message: "" });
+  const [status, setStatus] = useState(""); // "", "error" or "sent"
 
+  // runs on every keystroke: updates only the field being typed in
+  const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
+  const submit = (e) => {
+    e.preventDefault(); // stop the page from reloading
+    if (!form.name.trim() || !form.email.includes("@") || !form.area) {
+      setStatus("error");
+      return;
+    }
+    setStatus("sent");
+    setForm({ name: "", email: "", company: "", phone: "", area: "", message: "" });
+  };
+
+  return (
+    <section id="contact"><div className="wrap">
+      <Head n={7} eyebrow="Contact" title="Tell us what you are protecting."
+        text="Share the environment, the constraint or the deadline. A senior engineer will come back to you with a straight answer." />
+
+      <form className="form" onSubmit={submit}>
+        <input name="name" placeholder="Full name" value={form.name} onChange={change} />
+        <input name="email" placeholder="Work email" value={form.email} onChange={change} />
+        <input name="company" placeholder="Company" value={form.company} onChange={change} />
+        <input name="phone" placeholder="Phone" value={form.phone} onChange={change} />
+        <select name="area" value={form.area} onChange={change}>
+          <option value="">Select a practice *</option>34
+          {INTERESTS.map((i) => <option key={i} value={i}>{i}</option>)}
+        </select>
+        <textarea name="message" rows="4" placeholder="How can we help?" value={form.message} onChange={change} />
+        <button className="btn primary" type="submit">Send enquiry</button>
+
+        {status === "error" && <p className="msg error">Please add your name, a valid email and an area of interest.</p>}
+        {status === "sent" && <p className="msg ok">Thank you! Our team will contact you soon.</p>}
+      </form>
+    </div></section>
+  );
+}
 
 export default function App() {
   const [theme, toggle] = useTheme();
@@ -90,7 +128,7 @@ export default function App() {
     <>
       <Nav theme={theme} toggle={toggle} />
       <main>
-        {/* <Hero /> */}
+       {/* <Hero /> */}
         {/* <About />
         <Solutions />
         <Why />
@@ -100,6 +138,5 @@ export default function App() {
         <Contact /> */}
       </main>
       {/* <Footer /> */}
-    </>
-  );
-}
+  </>
+  )}
