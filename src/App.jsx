@@ -97,6 +97,7 @@ function useTheme() {
 
 function Nav({ theme, toggle, changeImage }) {
   const [open, setOpen] = useState(false);
+  console.log("changeImage", changeImage);
   return (
     <header>
       <div className="wrap nav">
