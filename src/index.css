@@ -1,5 +1,5 @@
 :root, [data-theme="dark"] {
-  --bg: #22a671; --surface: #41964f; --surface2: #46da9f;
+  --bg: #170505; --surface: #150505; --surface2: #190404;
   --text: #e8edf5; --muted: #94a3b8; --border: #1f2a3d;
   --accent: #e11d2a; --accent-text: #fff; --logo-filter: none;
   color-scheme: dark;
