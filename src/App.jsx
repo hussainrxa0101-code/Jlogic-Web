@@ -5,6 +5,20 @@ import ban1 from "../src/assets/ban2.jpg"
 import ban2 from "../src/assets/ban3.jpg"
 import trellixw from "../src/assets/trellix-white.png"
 import veeam from "../src/assets/veeam.png"
+import watchguard from "../src/assets/watchguard-logo.svg";
+import adobe from "../src/assets/adobe-logo.svg";
+import fireeye from "../src/assets/fireye-logo.svg";
+import huawei from "../src/assets/huawei-logo.png";
+import barracuda from "../src/assets/barracuda-logo.svg";
+import gfi from "../src/assets/gfi-logo.svg";
+import twox from "../src/assets/2x-logo.svg";
+import veritas from "../src/assets/veritas-logo.svg";
+import fortinet from "../src/assets/fortinet-logo.svg";
+import vmware from "../src/assets/vmware-logo.svg";
+import microsoft from "../src/assets/microsoft-logo.png";
+import proxmox from "../src/assets/proxmox-logo.png";
+import h3c from "../src/assets/h3c-logo.png";
+import hp from "../src/assets/hp-logo.png";
 // import ban3 from "../src/assets/ban4.png"
 import ReCAPTCHA from "react-google-recaptcha";
 
@@ -45,13 +59,23 @@ const WHY = [
 ];
 const PARTNERS = [
   { partnerName: "Trellix", partNerImg: trellixw },
-  { partnerName: "Veem", partNerImg: veeam },
-  { partnerName: "WatchGuard", partNerImg: ban2 },
-  { partnerName: "Adobe", partNerImg: ban2 },
-  { partnerName: "FireEye", partNerImg: ban2 },
-  { partnerName: "Veem", partNerImg: ban2 },
-  { partnerName: "Huawei", partNerImg: ban2 },
-  { partnerName: "Barracuda", partNerImg: DC1 },
+  { partnerName: "Veem", partNerImg: veeam  },
+  { partnerName: "WatchGuard", partNerImg: watchguard },
+  { partnerName: "Adobe", partNerImg: adobe },
+  { partnerName: "FireEye", partNerImg: fireeye },
+  { partnerName: "Huawei", partNerImg: huawei },
+  { partnerName: "Barracuda", partNerImg: barracuda },
+  { partnerName: "Microsoft", partNerImg: microsoft },
+  { partnerName: "GFI", partNerImg: gfi },
+  { partnerName: "2X", partNerImg: twox },
+  { partnerName: "Veritas", partNerImg: veritas },
+  { partnerName: "Fortinet", partNerImg: fortinet },
+  { partnerName: "VMware", partNerImg: vmware },
+  { partnerName: "Proxmox", partNerImg: proxmox },
+  { partnerName: "H3C", partNerImg: h3c },
+  { partnerName: "HP", partNerImg: hp },
+
+
   //  "FireEye", 
   //  "VMware",
   //   "Adobe", 
@@ -176,8 +200,10 @@ function About() {
       <div className="wrap two">
         <div>
           <Head n={1} eyebrow="About us" title="A Multidisciplinary Technical Team, Accountable For The Whole Stack" />
-          <p>Jlogic Innovations exists to keep our customers ahead in a market that never stands still. Our team carries a deep, multidisciplinary technical background, which lets us take responsibility for the areas that matter most to a business rather than a single product line.</p>
-          <p>We combine infrastructure and application expertise with proven process, so an engagement ends with measurable improvement instead of a stack of hardware. That is what we mean by a secure digital world.</p>
+          <p> Jlogic Innovations is committed to helping businesses maintain a competitive edge in today's dynamic market through reliable IT solutions and services. </p>
+          <p> Our multidisciplinary team brings together expertise across IT strategy and planning, infrastructure design and implementation, data protection, high availability, IT security, and application integration. This broad technical foundation allows us to address complex business challenges through solutions tailored to our customers' needs. </p>
+          <p> By combining infrastructure and application expertise with proven processes and industry best practices, we deliver solutions that strengthen business operations, improve efficiency, and establish a foundation for continuous improvement.</p>
+          <p> Our aim is to become a leading IT solutions and services provider in the region, helping businesses build secure, reliable, and future-ready digital environments.</p>
         </div>
         <div className="card" style={{ marginTop: 40 }}>
           <ul>
@@ -450,6 +476,7 @@ export default function App() {
         <Careers />
         <Customers />
         <Contact />
+
         {/* 
          */}
       </main>
