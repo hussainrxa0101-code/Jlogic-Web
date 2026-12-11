@@ -8,7 +8,7 @@ import veeam from "../src/assets/veeam.png"
 import watchguard from "../src/assets/watchguard-logo.svg";
 import adobe from "../src/assets/adobe-logo.svg";
 import fireeye from "../src/assets/fireye-logo.svg";
-import huawei from "../src/assets/huawei-logo.png";
+import huawei from "../src/assets/Huawei-logo.png";
 import barracuda from "../src/assets/barracuda-logo.svg";
 import gfi from "../src/assets/gfi-logo.svg";
 import twox from "../src/assets/2x-logo.svg";
