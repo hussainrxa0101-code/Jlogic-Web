@@ -265,7 +265,41 @@ function Partners() {
     </section>
   );
 }
+//career section 
+function Careers() {
+  return (
+    <section id="careers">
+      <div className="wrap">
+        <Head n={6} eyebrow="Careers" title="Engineers who like the hard problems." text="We hire for depth and curiosity. If you have built, secured or recovered systems that other people depend on, we would like to meet you." />
+        <div className="grid g3">
+          {ROLES.map(([t, p], k) => (
+            <div className="card" key={t}><div className="num">{pad(k + 1)}</div><h3>{t}</h3><p>{p}</p></div>
+          ))}
+        </div>
+        <div className="cta-row">
+          <a className="btn primary" href="#contact">Introduce yourself</a>
+          <span className="note" style={{ margin: 0 }}>Send your CV to <a href={"mailto:" + EMAIL} style={{ color: "var(--accent)" }}>{EMAIL}</a></span>
+        </div>
+      </div>
+    </section>
+  );
+}
 
+///cutomer section//
+function Customers() {
+  return (
+    <section className="alt">
+      <div className="wrap">
+        <Head n={5} eyebrow="Customers" title="Where our work runs." text="Regulated, high-availability environments where downtime has a cost and a paper trail matters." />
+        <div className="grid g3">
+          {CUSTOMERS.map(([t, p], k) => (
+            <div className="card" key={t}><div className="num">{pad(k + 1)}</div><h3>{t}</h3><p>{p}</p></div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 //contact section//
 function Contact() {
@@ -275,6 +309,7 @@ function Contact() {
   const [captchaToken, setCaptchaToken] = useState(null);
   
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+  
  const submit = (e) => {
   e.preventDefault();
 
@@ -350,12 +385,15 @@ useEffect(() => {
               {INTERESTS.map((x) => <option key={x}>{x}</option>)}
             </select>
           </label>
-          <label>How can we help?<textarea value={f.message} onChange={set("message")} /></label>
-        <ReCAPTCHA
-  sitekey="6Ld0PUIuAAAAAKzSDLxWV2KW-mL8wvHuN5oSnWuA"
-  onChange={(token) => setCaptchaToken(token)}
-  onExpired={() => setCaptchaToken(null)}
-/>
+          
+           <label>How can we help?<textarea value={f.message} onChange={set("message")} /></label>
+      {(f.email && f.interest && f.message && f.name && f.phone) ? (
+  <ReCAPTCHA
+    sitekey="6Ld0PUIuAAAAAKzSDLxWV2KW-mL8wvHuN5oSnWuA"
+    onChange={(token) => setCaptchaToken(token)}
+    onExpired={() => setCaptchaToken(null)}
+  />
+) : null}
           <button className="btn primary" type="submit">Send enquiry</button>
           <span className="note" style={{ margin: 0 }}>Your details stay with our team</span>
           {sent && <span className="ok">Thank you — your enquiry is ready to send.</span>}
@@ -409,10 +447,10 @@ export default function App() {
         <Solutions />
         <Partners />
         <Why />
+        <Careers />
+        <Customers />
         <Contact />
         {/* 
-        <Customers />
-        <Careers />
          */}
       </main>
       <Footer />
